@@ -1,0 +1,58 @@
+# CGA - Docker local / servidor próprio (PostgreSQL 16)
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: gestao_almoxarifado_cks
+      DB_USER: almox_app
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      APP_HTTPS_ONLY: "1"
+      APP_TIMEZONE: America/Sao_Paulo
+    ports:
+      - "127.0.0.1:8080:80"
+    secrets:
+      - db_password
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - frontend
+      - backend
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gestao_almoxarifado_cks
+      POSTGRES_USER: almox_app
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      TZ: America/Sao_Paulo
+    secrets:
+      - db_password
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./database/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/02-dados-iniciais.sql:/docker-entrypoint-initdb.d/02-dados-iniciais.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U almox_app -d gestao_almoxarifado_cks"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    networks:
+      - backend
+
+networks:
+  frontend: {}
+  backend:
+    internal: true
+
+volumes:
+  pg_data:
+
+secrets:
+  db_password:
+    file: ./docker-secrets/db_password.txt

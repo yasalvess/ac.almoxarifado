@@ -1,0 +1,18 @@
+# CGA - imagem para o Container Runtime da Vercel (mesma base do Dockerfile do servidor).
+# O banco NÃO roda aqui: configure DATABASE_URL (Supabase, pooler modo transação) no painel da Vercel (ver README-VERCEL.md).
+FROM php:8.3-apache
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libonig-dev libzip-dev libpq-dev ca-certificates \
+ && docker-php-ext-install pdo_pgsql mbstring zip \
+ && rm -rf /var/lib/apt/lists/* \
+ && a2enmod headers expires \
+ && printf 'ServerTokens Prod\nServerSignature Off\n' > /etc/apache2/conf-enabled/cga-security.conf
+WORKDIR /var/www/html
+COPY docker/php-cga.ini /usr/local/etc/php/conf.d/cga.ini
+COPY index.html.html /var/www/html/index.html
+COPY api/ /var/www/html/api/
+COPY tools/ /var/www/html/tools/
+RUN chown -R www-data:www-data /var/www/html \
+ && printf '%s\n' 'Options -Indexes' 'Header always set X-Frame-Options "DENY"' 'Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"' 'Header always set Strict-Transport-Security "max-age=31536000"' > /var/www/html/.htaccess
+ENV APP_SESSION_STORE=db APP_TRUST_PROXY=1 APP_HTTPS_ONLY=1
+EXPOSE 80

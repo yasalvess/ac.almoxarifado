@@ -1,0 +1,5 @@
+docker-secrets/
+.env
+.git/
+*.log
+work/

@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(bootstrap|import_lib|xlsx_reader)\.php$">
+  Require all denied
+</FilesMatch>

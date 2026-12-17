@@ -1,0 +1,1 @@
+Crie aqui (somente na máquina que roda o Docker) o arquivo `db_password.txt` com uma senha aleatória para o PostgreSQL local. Os scripts INICIAR-LOCAL.bat / testar-local criam esse arquivo automaticamente. Esta pasta é excluída do Docker, do Git e da Vercel. Não envie a senha por e-mail/chat.

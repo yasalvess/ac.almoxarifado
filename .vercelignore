@@ -1,0 +1,14 @@
+# Arquivos que não vão para a Vercel (somente uso local / Docker do servidor)
+docker-secrets/
+*.bat
+*.ps1
+*.sh
+*.zip
+*.log
+ACESSO-LOCAL.txt
+compose.yaml
+compose.local.yaml
+database/
+Dockerfile
+Gestao_Almoxarifado_CKS_Corrigido/
+ca.pem

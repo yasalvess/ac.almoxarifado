@@ -1,0 +1,9 @@
+# Segredos e arquivos locais (nunca enviar ao GitHub)
+docker-secrets/*.txt
+!docker-secrets/README.txt
+ca.pem
+ACESSO-LOCAL.txt
+.env
+.env*
+*.log
+.vercel/

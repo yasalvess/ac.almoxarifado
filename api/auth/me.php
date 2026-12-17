@@ -1,0 +1,2 @@
+<?php
+require_once dirname(__DIR__).'/bootstrap.php';$u=require_user();$s=db()->prepare('SELECT username,full_name,role FROM users WHERE user_id=? AND is_active=1');$s->execute([$u['id']]);$row=$s->fetch();if(!$row)json_response(401,['error'=>'Sessão inválida.']);json_response(200,['user'=>['id'=>$u['id'],'name'=>$row['full_name'],'username'=>$row['username'],'role'=>$row['role']],'csrf'=>csrf_token()]);

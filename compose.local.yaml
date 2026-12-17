@@ -1,0 +1,6 @@
+# Somente para teste local (http://localhost:8080). NÃO usar no servidor.
+# Uso: docker compose -p cga-local -f compose.yaml -f compose.local.yaml up --build -d
+services:
+  app:
+    environment:
+      APP_HTTPS_ONLY: "0"   # localmente não há HTTPS; o cookie de sessão precisa funcionar em http
